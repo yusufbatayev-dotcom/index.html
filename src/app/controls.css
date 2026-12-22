@@ -1,0 +1,278 @@
+/* Common geometry, independent of button type, label and default browser styles. */
+:root { --control: 44px; --control-corner: 12px; --icon-button: 36px; }
+button { appearance: none; font-family: inherit; }
+button:active:not(:disabled) { transform: none; }
+:is(button, a, summary) > svg { display: block; flex: none; vertical-align: middle; }
+.btn, .favorite.with-label, .help-chat, .quick-buy, .pill-list :is(button,a), .promo-action, .sort-control, .auth-toggle, .text-action, .wallet-tabs button, .wallet-link, .view-link, .user-trigger, .banner-tag { display: inline-flex; justify-content: center; align-items: center; flex-wrap: nowrap; line-height: 1.25; }
+.btn, .favorite.with-label { min-height: var(--control); padding-block: 0; border-radius: var(--control-corner); text-align: center; }
+.btn.lg, .dialog-body .btn.lg { min-height: 48px; padding-block: 0; }
+.btn.primary, .help-chat, .wallet-plus { background: linear-gradient(115deg,#8859ff,#7446ed); box-shadow: inset 0 1px 0 #ffffff20,0 2px 5px #1d095324; }
+.btn.primary:hover:not(:disabled), .help-chat:hover { background: linear-gradient(115deg,#956bff,#8659fd); box-shadow: inset 0 1px 0 #ffffff26, 0 3px 16px #773cfe24; transform: none; }
+.btn.primary:active:not(:disabled), .help-chat:active { background: #7349e3; }
+.btn.secondary { background-color: #21222e; }
+.btn.primary:disabled { background: #5e439e; opacity: .68; }
+.label, :is(.btn,.nav-link,.quick-buy,.view-link,.arrow-pair button,.section-bar h2,.brand,.category-tile) { text-decoration: none; }
+.dialog-body .auth-toggle { display: flex; margin-inline: auto; min-height: 27px; }
+.btn:focus-visible, .text-action:focus-visible, .nav-link:focus-visible, .fx-open:focus-visible { outline-offset: 2px; }
+:is(.arrow-pair button,.close-dialog,.notice button,.search-symbol,.clear-search,.favorite:not(.with-label),.composer button,.tile-remove,.delivery button,.delete-post,.edit-post,.fx-info button,.close-filter,.review-row button) { display: inline-grid; place-items: center; line-height: 1; }
+.home-intro .banner-reward .guide-button svg, .view-link:hover svg, .promo-action:hover svg, .mode-card:hover .mode-title svg { transform: none; }
+
+/* Align search, login, balance and profile on the same center line. */
+.header-inner { --bar-item: 46px; gap: clamp(20px,2vw,32px); }
+.header-inner .quick-search, .header-inner .wallet-link, .header-inner .login-trigger.btn, .header-inner .user-trigger { height: var(--bar-item); min-height: var(--bar-item); border-radius: 13px; }
+.header-inner .user-area { display: flex; height: var(--bar-item); align-items: center; }
+.header-inner .user-trigger .avatar { width: calc(var(--bar-item) - 2px) !important; height: calc(var(--bar-item) - 2px) !important; }
+.header-inner .wallet-link { padding: 0 11px 0 14px; gap: 10px; }
+.header-inner .login-trigger.btn { padding-inline: 22px; }
+.header-inner .search-symbol, .header-inner .clear-search { padding: 0; width: 45px; flex: none; }
+.header-inner .quick-search input { padding-left: 0; line-height: 1; }
+.header-inner .header-nav { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; flex: 0 0 322px; }
+.header-inner .header-nav .nav-link { display: grid; grid-template-rows: 24px 16px; place-items: center; align-content: center; width: 100%; height: 50px; min-width: 0; line-height: 16px; gap: 4px; border-radius: 12px; font-size: 12.5px; font-weight: 520; }
+.header-nav .nav-link .nav-symbol, .bottom-nav .nav-link .nav-symbol { width: 24px; height: 24px; display: grid; place-items: center; }
+.header-nav .nav-symbol > svg { width: 22px; height: 22px; }
+.header-nav .nav-link:hover { color: #e2d7ff; background: #8f74ff0b; }
+.header-nav .nav-link.current { background: #8057ff15; }
+.header-nav .nav-link .nav-symbol, .bottom-nav .nav-link .nav-symbol { overflow: visible; }
+.header-nav .nav-link .chat-badge, .bottom-nav .nav-link .chat-badge { height: 15px; min-width: 15px; border-width: 2px; right: -7px; top: -5px; line-height: 15px; padding-inline: 0; }
+.header-inner .header-account { gap: 16px; align-items: center; }
+.header-account::before { display: none; }
+.profile-popover .menu-identity, .profile-popover > button, .profile-popover > a { line-height: 1.3; min-height: 43px; text-align: left; }
+.profile-popover > :is(button,a):not(.menu-identity) { padding-block: 9px; }
+.profile-popover > a svg, .profile-popover > button svg { align-self: center; }
+
+/* Give banner actions the same box and move independent dots away from the buttons. */
+.home-intro .promo { --promo-height: 42px; }
+.home-intro .promo .banner-copy { padding-block: 0; }
+.home-intro .promo .promo-buttons { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-top: 21px; }
+.home-intro .promo .promo-action, .home-intro .banner-reward .promo-action.guide-button { height: var(--promo-height); min-height: var(--promo-height); border: 1px solid transparent; margin: 0; padding: 0 17px; gap: 8px; font-size: 14.5px; border-radius: 12px; font-weight: 630; line-height: 1; }
+.home-intro .banner-reward .promo-action.guide-button { border-color: #ffffff3b; background: #ffffff19; }
+.home-intro .banner-reward .promo-action.guide-button:hover { background: #ffffff2d; }
+.home-intro .promo .promo-buttons .promo-action svg { height: 18px; width: 18px; display: block; }
+.home-intro .promo .promo-navigation { display: flex; justify-content: center; align-items: center; position: absolute; right: 18px; bottom: 16px; height: 34px; z-index: 2; padding-inline: 0; background: #1b083e70; border-radius: 12px; backdrop-filter: blur(13px); border: 1px solid #ffffff25; }
+.home-intro .promo .promo-navigation .arrow-pair { display: contents; }
+.home-intro .promo .promo-navigation .arrow-pair button { width: 32px; height: 32px; border: 0; border-radius: 10px; backdrop-filter: none; background: transparent; }
+.home-intro .promo .promo-navigation .arrow-pair button:hover { background: #ffffff1a; }
+.home-intro .promo .promo-navigation .arrow-pair button:first-child { order: -1; }
+.home-intro .promo .promo-navigation .dots { position: static; inset: auto; display: flex; align-items: center; justify-content: center; transform: none; }
+.home-intro .promo .dots button { height: 30px; display: grid; place-items: center; padding: 0 3px; }
+.home-intro .promo .dots button::after { height: 6px; width: 6px; }
+.home-intro .promo .dots button[aria-pressed=true]::after { width: 16px; }
+.home-intro .promo .banner-tag { padding-inline: 10px; gap: 7px; height: 27px; }
+.home-intro .help-chat { height: var(--control); padding-inline: 17px; border-radius: var(--control-corner); }
+
+/* Navigation pairs and list controls */
+.section-bar { gap: 12px; }
+.section-bar > h2 { min-width: 0; }
+.section-bar .arrow-pair, .section-bar .top-links { flex-shrink: 0; }
+.section-bar .arrow-pair button { padding: 0; width: var(--icon-button); height: var(--icon-button); border-radius: 11px; }
+.section-bar .arrow-pair button svg { width: 19px; height: 19px; }
+.section-bar .view-link { min-height: var(--icon-button); padding: 0; line-height: 1.2; white-space: nowrap; }
+.section-bar .top-links { gap: 19px; }
+.directory-panel .section-bar { margin-bottom: 17px; }
+.category-heading .page-buttons { align-items: center; }
+.page-heading .page-buttons .btn, .page-heading .page-buttons .favorite.with-label, .page-heading > .btn { border-radius: var(--control-corner); min-height: var(--control); height: var(--control); padding-block: 0; }
+.page-heading.category-heading h1 { flex: 1; min-width: 0; }
+.page-heading.category-heading h1 > span { min-width: 0; line-height: 1.19; }
+.page-buttons .favorite.with-label span { width: 95px; }
+.page-buttons .favorite.with-label { gap: 6px; }
+.page-buttons .favorite.with-label, .page-buttons .category-sell { font-size: 14.5px; padding-inline: 16px; }
+.page-buttons .category-sell { min-width: 128px; }
+.pill-list :is(button,a) { height: 40px; padding: 0 16px; border-radius: 11px; }
+.sort-select.sort-control { border: 1px solid var(--line); border-radius: 11px; background-color: var(--panel-alt); }
+.sort-select.sort-control select { height: 38px; padding: 0 33px 0 37px; }
+.sort-select.sort-control > svg:first-child { left: 12px; }
+.sort-select.sort-control > svg:last-child { right: 11px; }
+button.sort-control { padding-block: 0; height: 40px; border-radius: 11px; }
+.buy-row .btn, .buy-row .favorite:not(.with-label) { min-height: 48px; height: 48px; border-radius: 12px; }
+.buy-row .favorite:not(.with-label) { width: 48px; flex: none; }
+.seller-row .listing-actions { gap: 9px; align-items: center; }
+.seller-row .listing-actions > :is(.btn,.delete-post,.edit-post), .seller-row > .btn { min-height: var(--control); height: var(--control); border-radius: 11px; padding-block: 0; margin-left: 0; }
+.seller-row .listing-actions > :is(.delete-post,.edit-post) { flex-shrink: 0; width: var(--control); }
+.seller-row > .order-from-listing { margin-right: calc(2 * (var(--control) + 9px)); }
+.form-duo .field { height: 46px; padding-block: 0; }
+.dialog-body .btn:not(.lg), .logout-buttons .btn, .request-actions .btn, .deal-actions .btn { min-height: var(--control); padding-block: 0; border-radius: var(--control-corner); }
+.dialog-body .amounts button, .dialog-body .wallet-tabs button { min-height: 39px; padding-block: 0; line-height: 1.25; }
+.dialog-heading .close-dialog { width: var(--icon-button); height: var(--icon-button); border-radius: 11px; }
+.composer .btn { flex: none; padding: 0; width: 48px; height: 48px; min-height: 48px; }
+.composer input { height: 48px; padding-block: 0; }
+.composer { align-items: center; }
+.dialog-body .payment-choice { min-height: 68px; }
+.dialog-body .btn.full { white-space: normal; overflow-wrap: anywhere; }
+
+@media(max-width:1240px) {
+  .header-inner { gap: 19px; --bar-item: 44px; }
+  .header-inner .header-nav { flex-basis: 301px; gap: 1px; }
+  .header-inner .header-nav .nav-link { font-size: 12px; }
+  .header-inner .header-account { gap: 13px; }
+  .header-inner .login-trigger.btn { padding-inline: 18px; }
+  .header-inner .quick-search kbd { display: none; }
+  .home-intro .promo .promo-buttons { gap: 10px; }
+  .home-intro .promo .promo-action, .home-intro .banner-reward .promo-action.guide-button { padding-inline: 15px; font-size: 14px; }
+}
+@media(max-width:1120px) {
+  :root { --control: 42px; --icon-button: 34px; }
+  .header-inner .header-nav { flex-basis: 288px; }
+  .header-inner .header-account { gap: 11px; }
+  .header-inner .wallet-link { padding-inline: 10px; gap: 6px; }
+  .header-inner .wallet-link > svg { display: none; }
+  .home-intro .promo { --promo-height: 40px; }
+  .home-intro .promo .promo-buttons { margin-top: 16px; gap: 9px; }
+  .home-intro .help-chat { height: 40px; padding-inline: 13px; font-size: 13.5px; }
+  .home-intro .promo .promo-action, .home-intro .banner-reward .promo-action.guide-button { font-size: 13px; padding-inline: 12px; border-radius: 11px; gap: 7px; }
+  .home-intro .promo .promo-navigation { right: 13px; bottom: 13px; }
+}
+@media(min-width:741px) and (max-width:1010px) {
+  .header-inner { gap: 16px; --bar-item: 42px; }
+  .header-inner .header-nav { flex-basis: 173px; gap: 1px; }
+  .header-inner .header-nav .nav-link { height: 42px; width: 42px; display: grid; grid-template-rows: 24px; grid-template-columns: 24px; align-content: center; justify-content: center; }
+  .header-inner .header-nav .nav-link > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .header-inner .login-trigger.btn { padding-inline: 15px; }
+  .header-inner .header-account { gap: 10px; }
+  .header-inner .quick-search input { font-size: 14px; }
+  .header-inner .quick-search .search-symbol { width: 39px; }
+  .header-inner .user-trigger > svg { display: none; }
+  .header-inner .owner-view .header-owner { font-size: 0; }
+  .header-inner .owner-view .header-owner .creator-badge { margin: 0; }
+  .header-inner .owner-view .user-trigger { gap: 3px; }
+  .home-intro .banner-reward .promo-action.guide-button { display: none; }
+  .home-intro .promo .promo-buttons { margin-top: 16px; }
+  .home-intro .promo .banner-tag { height: 25px; }
+  .home-intro .promo .promo-navigation { height: 31px; }
+  .home-intro .promo .promo-navigation .arrow-pair button { height: 29px; width: 29px; }
+}
+@media(min-width: 741px) and (max-width: 900px) {
+  .home-intro .help-chat { height: 37px; font-size: 12.5px; padding-inline: 12px; border-radius: 10px; }
+  .header-inner { gap: 12px; }
+  .header-inner .header-nav { flex-basis: 160px; gap: 0; }
+  .header-inner .header-nav .nav-link { width: 40px; }
+  .header-inner .header-account { gap: 8px; }
+  .header-inner .wallet-link { padding-inline: 9px; }
+  .header-inner .wallet-plus { width: 22px; height: 22px; }
+  .header-inner .brand { font-size: 24px; }
+  .header-inner .brand img { width: 29px; }
+}
+@media(max-width: 740px) {
+  :root { --control: 40px; --icon-button: 32px; --control-corner: 11px; }
+  .header-inner { --bar-item: 38px; grid-template-columns: minmax(0,1fr) auto; gap: 11px; }
+  .header-inner .header-nav { display: none; }
+  .header-inner .quick-search { height: 43px; border-radius: 12px; }
+  .header-inner .header-account { gap: 10px; }
+  .header-inner .login-trigger.btn, .header-inner .wallet-link { border-radius: 11px; }
+  .header-inner .login-trigger.btn { font-size: 13.5px; padding-inline: 15px; }
+  .header-inner .user-trigger > svg { display: none; }
+  .header-inner .wallet-link { padding-inline: 10px 8px; }
+  .header-inner .wallet-plus { height: 22px; width: 22px; }
+  .header-inner .search-symbol, .header-inner .clear-search { width: 40px; }
+  .bottom-nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: center; }
+  .bottom-nav .nav-link { display: grid; grid-template-rows: 30px 15px; align-content: center; place-items: center; gap: 3px; line-height: 15px; height: 66px; width: 100%; min-width: 0; }
+  .bottom-nav .nav-link .nav-symbol, .bottom-nav .nav-link.sell-link .nav-symbol { display: grid; place-items: center; width: 32px; height: 30px; padding: 0; margin: 0; border-radius: 10px; }
+  .bottom-nav .nav-link .nav-symbol .chat-badge { top: -3px; right: -2px; }
+  .bottom-nav .sell-link .nav-symbol { background: linear-gradient(135deg,#905fff,#7141f1); }
+  .bottom-nav .nav-link > span:last-child { width: auto; white-space: nowrap; text-align: center; }
+  .bottom-nav .nav-link.current { color: #b99aff; }
+  .home-intro .contact-panel .help-chat { border-radius: 0; height: 100%; }
+  .home-intro .contact-intro { align-self: stretch; }
+  .home-intro .promo .promo-navigation { right: 14px; bottom: 11px; height: 31px; }
+  .home-intro .promo .promo-navigation .arrow-pair button { height: 29px; width: 29px; }
+  .home-intro .promo .dots button { height: 28px; }
+  .home-intro .promo .promo-buttons { gap: 8px; margin-top: 14px; }
+  .home-intro .banner-tag { height: 24px; }
+  .home-intro .banner-reward .promo-action.guide-button { display: none; }
+  .section-bar .arrow-pair { gap: 7px; }
+  .section-bar .arrow-pair button { border-radius: 10px; }
+  .section-bar .arrow-pair button svg { width: 18px; }
+  .home-intro .promo .promo-action { font-size: 13.5px; height: 38px; min-height: 38px; padding-inline: 14px; }
+  .btn.lg, .dialog-body .btn.lg { min-height: 46px; }
+  .buy-row .btn, .buy-row .favorite:not(.with-label) { min-height: 46px; height: 46px; border-radius: 11px; }
+  .buy-row .favorite:not(.with-label) { width: 46px; }
+  .page-heading .page-buttons .btn, .page-heading .page-buttons .favorite.with-label, .page-heading > .btn { min-height: var(--control); height: var(--control); }
+  .page-heading .page-buttons .favorite.with-label { width: var(--control); height: var(--control); padding: 0; }
+  .page-buttons .category-sell { padding: 0 13px; min-width: 0; font-size: 13.5px; gap: 5px; }
+  .page-heading.category-heading { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .page-heading.category-heading h1 { gap: 10px; font-size: 23px; min-width: 0; }
+  .category-heading .app-icon { width: 48px; }
+  .page-buttons .favorite.with-label span { display: none; }
+  .page-buttons { gap: 8px; }
+  .page-heading.mode-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .page-heading.mode-heading h1 { font-size: 22px; }
+  .page-heading.mode-heading .btn { flex-shrink: 0; }
+  .seller-row > .order-from-listing { margin-right: 0; }
+  .dialog-heading .close-dialog { border-radius: 10px; }
+  .composer .btn { height: 44px; min-height: 44px; width: 44px; }
+  .composer input { height: 44px; }
+  .dialog-body .wallet-tabs button { min-height: 38px; }
+  .chat-side .chat-aside { padding-top: 3px; }
+  .pill-list :is(button,a) { height: 38px; }
+}
+@media(max-width: 570px) {
+  .home-intro .promo .promo-navigation { height: 25px; right: 13px; bottom: 9px; padding-inline: 6px; border-radius: 12px; }
+  .home-intro .promo .promo-navigation .arrow-pair { display: none; }
+  .home-intro .promo .dots button { height: 23px; }
+  .page-heading.category-heading h1, .page-heading.mode-heading h1 { font-size: clamp(17px, 5vw, 22px); }
+  .page-heading.category-heading h1 > span { overflow-wrap: normal; word-break: normal; }
+  .page-heading.mode-heading .btn { padding: 0 11px; font-size: 13px; gap: 5px; }
+  .mode-heading .choice-icon { height: 41px; width: 41px; }
+  .home-intro .promo .banner-tag { font-size: 11px; height: 24px; }
+  .home-intro .promo .promo-action { padding-inline: 13px; gap: 6px; font-size: 12.5px; height: 36px; min-height: 36px; }
+  .home-intro .promo .promo-action svg { width: 16px; height: 16px; }
+  .home-intro .help-chat { padding-inline: 5px; }
+  .category-heading .app-icon { width: 43px; }
+  .page-buttons .category-sell { padding: 0 10px; }
+  .btn, .favorite.with-label { font-size: 14px; }
+  .fx-panel .fx-open.btn { line-height: 1.2; }
+}
+@media(max-width:390px) {
+  :root { --control: 38px; }
+  .header-inner { gap: 9px; --bar-item: 36px; }
+  .header-inner .header-account { gap: 8px; }
+  .header-inner .login-trigger.btn { padding-inline: 11px; }
+  .page-buttons .category-sell { padding: 0 9px; font-size: 13px; }
+  .category-heading .app-icon { width: 40px; }
+  .page-heading.category-heading { gap: 8px; }
+  .page-heading.category-heading h1 { font-size: 17.5px; gap: 8px; }
+  .page-heading h1, .category-heading h1 > span { word-break: normal; }
+  .section-bar .arrow-pair button { height: var(--icon-button); width: var(--icon-button); }
+  .home-intro .promo .banner-copy { padding-bottom: 4px; }
+}
+@media(max-width:365px) {
+  .header-inner .wallet-link .wallet-plus { display: none; }
+  .header-inner .wallet-link { min-width: 50px; }
+  .page-heading.category-heading h1 { font-size: 16px; }
+  .page-heading.category-heading h1 > span { overflow-wrap: anywhere; }
+  .page-buttons .btn.category-sell { padding-inline: 8px; }
+  .page-buttons .category-sell svg { width: 16px; }
+  .category-heading .app-icon { width: 38px; }
+  .page-heading.category-heading .page-buttons { gap: 6px; }
+  .sort-select.sort-control select { padding-right: 23px; padding-left: 24px; font-size: 12px; }
+  .sort-select.sort-control > svg:first-child { left: 6px; }
+  .sort-select.sort-control > svg:last-child { right: 6px; }
+  .home-intro .promo .promo-buttons { margin-top: 11px; }
+  .home-intro .promo .promo-action { height: 33px; min-height: 33px; font-size: 12px; }
+  .home-intro .promo .banner-illustration { right: -16%; }
+}
+/* Keep the same tap areas even when a label is longer or an icon is missing. */
+@media(min-width: 1011px) { .header-inner .header-nav { flex-basis: clamp(320px, 25vw, 340px); } }
+@media(min-width:1011px) and (max-width: 1090px) { .header-inner { gap: 16px; } .header-inner .quick-search .search-symbol { width: 38px; } }
+@media(max-width:615px) {
+  .popular-section .popular-strip { --slots: 5; --tile-gap: 18px; grid-auto-columns: calc((100% + var(--tile-gap)) / var(--slots) - var(--tile-gap)); margin-right: 0; padding-right: 0; }
+  .roblox-rail .mode-rail-track { --cols: 2; --separation: 13px; grid-auto-columns: calc((100% + var(--separation)) / var(--cols) - var(--separation)); margin-right: -2px; padding-right: 2px; }
+  .roblox-rail .mode-title { padding-inline: 11px; }
+  .bottom-nav .nav-link > span:last-child { font-weight: 550; }
+  .page-home .section-bar { min-height: 32px; }
+  .home-intro .contact-panel { height: 50px; }
+  .popular-section .category-tile > span { font-size: clamp(12px,3.2vw,14px); }
+  .popular-section .category-tile > .tile-long { font-size: clamp(11px,2.9vw,13px); }
+}
+@media(max-width:490px) {
+  .popular-section .popular-strip { --slots: 4; --tile-gap: clamp(14px,4.7vw,22px); }
+  .popular-section .category-tile { gap: 8px; }
+  .popular-section .category-tile > .tile-long { font-size: clamp(11px,2.85vw,13px); }
+  .roblox-rail .mode-title { font-size: clamp(12.5px,3.25vw,14px); }
+  .home-intro .contact-panel { grid-template-columns: 49% 51%; }
+}
+@media(max-width:350px) {
+  .popular-section .popular-strip { --tile-gap: 14px; }
+  .popular-section .category-tile > span { font-size: 11.5px; }
+  .roblox-rail .mode-title { font-size: 12px; padding-inline: 9px; }
+  .bottom-nav .nav-link > span:last-child { font-size: 10px; }
+}

@@ -1,0 +1,79 @@
+/* Wallet and payment tickets */
+.header-account .wallet-plus { width: 26px; height: 26px; }
+.wallet-content .wallet-card { isolation: isolate; padding: 17px 20px; margin-bottom: 17px; background: linear-gradient(94deg,#351077 0%,#5221aaeb 37%,#5621b02c 74%),url('/images/reward.jpg') right 30% center / cover no-repeat; }
+.wallet-content .wallet-card::after { content: ""; inset: 0; position: absolute; z-index: -1; border-radius: inherit; box-shadow: inset 0 0 0 1px #ceabff24; }
+.wallet-content .wallet-card > svg { display: none; }
+.wallet-content .wallet-card strong { font-weight: 780; font-size: 32px; line-height: 1.2; margin-top: 8px; }
+.wallet-content .wallet-card > span { font-size: 13.5px; }
+.wallet-tabs { display: flex; gap: 6px; background: #13141c; border-radius: 13px; padding: 4px; margin: 0 0 17px; }
+.wallet-tabs button { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--muted); flex: 1; border: 1px solid transparent; font-size: 14px; font-weight: 570; min-height: 38px; border-radius: 10px; }
+.wallet-tabs button:hover { color: white; }
+.wallet-tabs button[aria-pressed="true"] { background: #29283a; border-color: #3a374d; color: #f2edff; box-shadow: 0 2px 8px #10101855; }
+.wallet-tabs button[aria-pressed="true"] svg { color: #b298ff; }
+.wallet-content .dialog-form { gap: 15px; }
+.wallet-content .field { font-weight: 590; font-size: 18px; letter-spacing: -.025em; padding-block: 10px; }
+.wallet-content .amounts button { font-size: 13.5px; }
+.fund-method { border-radius: 14px; border: 1px solid #353747; background-color: #222431; display: flex; align-items: center; gap: 13px; padding: 13px; }
+.fund-method .wallet-symbol { width: 40px; height: 40px; border-radius: 12px; }
+.fund-method strong { font-size: 14.5px; font-weight: 600; }
+.fund-method p { margin-top: 3px; color: #b1b2c5; font-size: 13px; }
+.fund-method + .form-caption { margin-top: -2px; }
+.wallet-register { color: var(--accent); font-weight: 550; }
+.wallet-register:hover { color: #d0beff; }
+.wallet-empty { padding: 18px 12px 25px; display: grid; justify-items: center; gap: 6px; text-align: center; color: var(--muted); }
+.wallet-empty svg { color: var(--accent); margin-bottom: 9px; }
+.wallet-empty strong { font-weight: 610; color: #f3f2ff; font-size: 17px; }
+.wallet-empty p { font-size: 13.5px; }
+.topup-line { display: flex; width: 100%; gap: 11px; align-items: center; padding: 13px 5px; border-top: 1px solid var(--line); text-align: left; }
+.topup-line > span:nth-child(2) { flex: 1; display: grid; gap: 2px; }
+.topup-line small { color: var(--muted); font-size: 12px; }
+.topup-line strong { font-size: 14px; font-weight: 550; }
+.topup-line b { white-space: nowrap; font-weight: 620; }
+.topup-line > svg { color: var(--muted); }
+.topup-line:hover, .topup-line:hover > svg { color: var(--accent); }
+.fund-ticket { display: flex; flex-direction: column; align-items: stretch; gap: 13px; }
+.ticket-ref, .ticket-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ticket-ref button { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #b7b8ca; }
+.ticket-ref button:first-child { color: #b491ff; }
+.ticket-ref button:hover { color: white; }
+.ticket-total { padding: 4px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.ticket-total span { font-size: 14px; color: var(--soft); font-weight: 480; }
+.ticket-total strong { font-size: 32px; letter-spacing: -.04em; font-weight: 770; line-height: 1.25; }
+.qr-wrap { width: min(228px, 63vw); margin-inline: auto; box-shadow: 0 10px 32px #13082266,0 0 0 5px #ac84ff17; border-radius: 15px; background: white; padding: 2px; }
+.payment-qr { width: 100%; aspect-ratio: 1; border-radius: 13px; display: block; }
+.ticket-how, .fund-result p { font-size: 14px; color: var(--soft); text-align: center; line-height: 1.5; margin: 5px auto 1px; }
+.fund-ticket .btn { min-height: 44px; }
+.fund-ticket .ticket-actions { justify-content: space-evenly; margin: 1px 0; }
+.ticket-actions button { font-size: 13.5px; padding: 5px; }
+.ticket-foot { color: var(--muted); font-size: 12px; text-align: center; }
+.fund-result { border-radius: 15px; background: var(--panel-high); display: grid; justify-items: center; gap: 7px; padding: 23px 18px; text-align: center; }
+.fund-result > svg { margin-bottom: 5px; color: var(--muted); }
+.fund-result.credited > svg { color: var(--positive); }
+.fund-result.review > svg { color: #ffc866; }
+.fund-result strong { font-size: 20px; font-weight: 670; letter-spacing: -.027em; }
+.fund-result p { margin-top: 0; }
+.fund-ticket > .manager-inline { text-align: center; }
+.fulfillment-note { margin-top: 22px; }
+.row-status.processing { background: #8062ff24; color: #c2abff; }
+@media(max-width:740px) {
+  .header-account .wallet-plus { width: 23px; height: 23px; }
+  .row-status.processing { background: transparent; }
+  .ticket-actions button { font-size: 13px; }
+  .wallet-content .amounts button { font-size: 13px; }
+}
+@media(max-height:790px) {
+  .fund-ticket { gap: 10px; }
+  .qr-wrap { width: min(205px, 63vw); }
+  .ticket-how { font-size: 13px; }
+  .ticket-total strong { font-size: 28px; }
+}
+@media(max-width:370px) {
+  .wallet-tabs button, .fund-method p, .ticket-how { font-size: 12.5px; }
+  .wallet-content .amounts { gap: 5px; }
+  .wallet-content .amounts button { font-size: 12px; }
+  .fund-method .wallet-symbol { width: 33px; height: 33px; border-radius: 9px; }
+  .fund-method { gap: 9px; padding: 10px; }
+  .topup-line { gap: 6px; }
+  .topup-line small { font-size: 11.5px; }
+  .topup-line strong, .ticket-ref button { font-size: 12px; }
+}

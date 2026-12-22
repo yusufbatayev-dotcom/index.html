@@ -1,0 +1,51 @@
+/* Account, access codes and persistent achievement gallery */
+.auth-tabs { margin-bottom: 18px; }
+.auth-form .form-caption { margin-top: -6px; }
+.otp-heading { display: flex; align-items: center; gap: 13px; }
+.otp-heading > div { min-width: 0; }
+.otp-heading .wallet-symbol { width: 48px; height: 48px; border-radius: 14px; }
+.otp-heading strong, .otp-heading small { display: block; overflow-wrap: anywhere; }
+.otp-heading strong { font-size: 17px; font-weight: 650; }
+.otp-heading small { font-size: 14px; color: #b3b3c4; margin-top: 3px; }
+.otp-form .field.otp-field { text-align: center; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 720; padding: 12px 8px 12px 21px; letter-spacing: .55em; line-height: 1.4; }
+.otp-form > .text-action { font-size: 14px; }
+.otp-form .form-caption { text-align: center; }
+.profile-awards { display: flex; align-items: center; width: 100%; gap: 9px; background: #bb8d3614; padding: 12px 14px; border: 1px solid #ffbc3b24; border-radius: 13px; color: #ffcf72; font-size: 14px; font-weight: 560; margin-top: 18px; }
+.profile-awards:hover { background: #bb8d3626; }
+.profile-awards span { margin-left: auto; }
+.dialog-achievements { width: min(100%, 548px); }
+.achievement-lead { display: flex; position: relative; align-items: center; gap: 20px; min-height: 92px; padding: 18px 23px; margin-bottom: 11px; border-radius: 16px; background: radial-gradient(ellipse at 5% 40%,#834bde,transparent 75%),linear-gradient(125deg,#7022a0,#352479); }
+.achievement-lead > svg { color: #ffdb65; filter: drop-shadow(0 3px 10px #ffbd4f45); }
+.achievement-lead > div { flex: 1; }
+.achievement-lead h3 { font-size: 17px; font-weight: 660; }
+.achievement-lead progress { display: block; width: 100%; height: 7px; border-radius: 10px; background: #140f3e66; margin-top: 12px; border: 0; accent-color: #ffca61; }
+.achievement-lead progress::-webkit-progress-bar { background: transparent; }
+.achievement-lead progress::-webkit-progress-value { background: #ffd471; border-radius: 10px; }
+.award-item { --shine: #a37cff; --shadow: #5225ab; padding: 14px 4px; display: flex; gap: 14px; align-items: center; }
+.award-item + .award-item { border-top: 1px solid #2c2d39; }
+.award-box { --shine: #5bccff; --shadow: #185bbb; }
+.award-game { --shine: #fc828d; --shadow: #be374b; }
+.award-heart { --shine: #ff9ad6; --shadow: #d31b75; }
+.award-award { --shine: #ffcf5b; --shadow: #e4770c; }
+.award-bag { --shine: #5be5e5; --shadow: #119779; }
+.award-star { --shine: #ffea96; --shadow: #ee9f12; }
+.award-store { --shine: #82a6ff; --shadow: #4335d7; }
+.award-item > div { flex: 1; }
+.award-item strong { font-size: 15px; font-weight: 620; }
+.award-item p { font-size: 13.5px; color: #a6a8bb; margin-top: 3px; }
+.award-item > svg { color: var(--low); margin-inline: 4px; }
+.award-item.unlocked > svg { color: var(--positive); }
+.award-item small { font-size: 12px; color: var(--positive); }
+.award-icon { display: grid; place-items: center; width: 49px; height: 55px; clip-path: polygon(50% 0,97% 23%,97% 76%,50% 100%,3% 76%,3% 23%); isolation: isolate; color: #fff; position: relative; background: linear-gradient(130deg, #fff, var(--shine) 32%, var(--shadow) 73%, var(--shine)); }
+.award-icon::before, .award-icon::after { position: absolute; content: ""; inset: 3px; background: linear-gradient(160deg, var(--shadow),var(--shine)); clip-path: inherit; z-index: -1; }
+.award-icon::after { inset: 5px; background: linear-gradient(160deg, var(--shine),var(--shadow) 93%); }
+.award-icon svg { filter: drop-shadow(0 2px 1px #1b092955); }
+.award-item:not(.unlocked) .award-icon { opacity: .68; filter: saturate(.72); }
+@media(max-width:600px) {
+  .award-item { padding: 13px 0; gap: 11px; }
+  .award-item p { font-size: 12px; }
+  .award-icon { height: 46px; width: 40px; }
+  .award-icon svg { width: 20px; }
+  .award-item strong { font-size: 14px; }
+  .achievement-lead { padding-inline: 19px; }
+}

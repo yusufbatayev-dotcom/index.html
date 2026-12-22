@@ -1,0 +1,107 @@
+/* Chat links and catalogue results */
+.avatar.staff { padding: 1px; background: linear-gradient(150deg,#7755d7,#302846); }
+.avatar.staff img { border-radius: 50%; }
+.chat-side-contact { margin-top: auto; padding: 16px 22px 22px; }
+.chat-side-contact .contact-row { padding: 14px; background-color: #222635; border: 1px solid #30374d; border-radius: 14px; }
+.chat-side-contact .contact-row:hover { background: #252c3f; }
+.chat-telegram { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: 14px; font-weight: 570; height: 39px; padding: 0 14px; background: #299dff18; color: #66c0ff; border: 1px solid #57bbfe2b; border-radius: 12px; }
+.chat-telegram:hover { background-color: #2f9cfb2d; }
+.bubble { max-width: min(84%,520px); }
+.answer-buttons { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 3px; }
+.answer-buttons .answer-offer { display: flex; align-items: center; padding: 7px; background: #151724a1; border: 1px solid #434357; flex: 1 0 100%; min-width: 0; font-size: 14px; gap: 10px; border-radius: 12px; }
+.answer-offer:hover { border-color: #755dda; }
+.answer-offer .cover { flex: none; width: 58px; aspect-ratio: 1.28; border-radius: 8px; }
+.answer-offer span { min-width: 0; flex: 1; font-weight: 550; }
+.answer-offer b { font-weight: 680; white-space: nowrap; }
+.answer-offer > svg { color: var(--muted); }
+.answer-link { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; color: #cebfff; font-weight: 550; line-height: 1.3; padding: 9px 10px; border-radius: 9px; background-color: #976dff25; }
+.answer-link:hover { background-color: #9165ff40; }
+.answer-link.direct { color: #81c9ff; background-color: #39aaff21; }
+.answer-link.direct:hover { background-color: #39aaff30; }
+.typing { color: var(--muted); font-size: 13px; }
+.quick-answers { align-items: center; }
+.quick-answers button { padding: 8px 11px; }
+.chat-side .chat-list { min-height: 0; }
+.dialog-peer .avatar { flex-shrink: 0; }
+
+/* Order handoff */
+.dialog-checkout, .dialog-order { width: min(100%, 476px); }
+.checkout-quantity { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; color: var(--soft); font-size: 14px; font-weight: 510; }
+.checkout-quantity .quantity { color: var(--text); }
+.checkout-quantity .quantity button { width: 28px; height: 28px; border-radius: 8px; }
+.payment-options { display: flex; flex-direction: column; gap: 9px; margin-top: 19px; }
+.payment-options legend { font-size: 16px; font-weight: 600; padding: 0 0 11px; }
+.payment-choice { --choice: #9a73ff; display: flex; align-items: center; gap: 13px; background: #22232f; border: 1px solid #353747; border-radius: 13px; padding: 12px 15px; cursor: pointer; transition: border .18s, background-color .18s; }
+.payment-choice:hover, .payment-choice.chosen { border-color: var(--choice); background-color: #8860ff0f; }
+.payment-choice.chosen { box-shadow: 0 0 0 1px color-mix(in srgb, var(--choice) 20%, transparent) inset; }
+.telegram-choice { --choice: #4db5fa; }
+.telegram-choice.chosen, .telegram-choice:hover { background: #2599fa12; }
+.payment-choice input { flex-shrink: 0; cursor: pointer; appearance: none; background: #1a1b25; margin: 0 0 0 auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #57596f; }
+.payment-choice input:checked { border: 5px solid var(--choice); background: #fff; }
+.payment-choice input:focus-visible { outline: 2px solid var(--choice); outline-offset: 3px; }
+.payment-choice .manager-symbol, .payment-choice .wallet-symbol { width: 37px; height: 37px; }
+.wallet-symbol { background: #8561fb27; color: #b497ff; }
+.method-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.method-copy b { font-weight: 620; font-size: 15px; }
+.method-copy small { font-size: 13px; color: #aeb2c7; }
+.order-summary.checkout-totals { margin-top: 18px; }
+.checkout-totals .summary-total { padding-top: 14px; }
+.btn.telegram-btn { background: #168bd2; color: #fff; font-weight: 610; box-shadow: inset 0 1px 0 #ffffff24; }
+.btn.telegram-btn:hover:not(:disabled) { background: #219ee8; }
+.order-summary strong.wait-label, .order-summary strong.wait-label svg { color: #ffcc70; }
+.row-status.pending { background-color: #ffc34e12; color: #ffcc70; }
+.resume-note { font-size: 13px; margin-top: 11px; color: #ffcc70; }
+.copy-request { text-align: center; display: flex; margin: 16px auto 0; color: var(--soft); font-size: 14px; font-weight: 530; align-items: center; justify-content: center; gap: 7px; }
+.copy-request:hover { color: white; }
+.copy-request + textarea { margin-top: 13px; font-size: 13px; line-height: 1.4; user-select: all; }
+.request-actions { margin-top: 19px; padding-top: 18px; border-top: 1px solid #323442; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.cancel-request { font-size: 14px; color: var(--soft); }
+.cancel-request > div { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.cancel-action { color: var(--negative); }
+.cancel-action:hover { color: #ffacb8; }
+.cancel-action.btn { background: #ed587421; border: 1px solid #dc658333; }
+@media (max-width: 1000px) {
+  .chat-side-contact { padding: 12px; }
+  .chat-telegram { padding: 0 10px; gap: 6px; font-size: 13px; }
+  .dialog-peer { padding: 15px 18px; }
+}
+@media (max-width: 740px) {
+  .dialog-peer { padding: 12px; }
+  .chat-telegram { font-size: 12px; height: 36px; border-radius: 10px; }
+  .answer-offer > svg { display: none; }
+  .answer-buttons .answer-offer { padding: 6px; gap: 7px; font-size: 12px; border-radius: 10px; }
+  .answer-offer .cover { width: 41px; aspect-ratio: 1.12; }
+  .answer-link { font-size: 12px; }
+  .bubble { max-width: 93%; }
+  .history-row .row-status.pending { background-color: transparent; }
+  .chat-side-contact { padding: 18px; }
+  .dialog-checkout, .dialog-order { width: 100%; }
+  .quick-answers button { padding: 7px 10px; }
+}
+@media (max-width: 525px) {
+  .chat-telegram { padding: 0 9px; gap: 5px; }
+  .chat-telegram svg:last-child { display: none; }
+  .chat-telegram span { font-size: 11.5px; }
+  .dialog-peer small { font-size: 11.5px; line-height: 1.4; }
+  .payment-choice { padding: 11px; gap: 11px; }
+  .payment-options { margin-top: 14px; }
+  .method-copy small { font-size: 12px; }
+  .method-copy b { font-size: 14px; }
+  .dialog-checkout .btn.lg { margin-top: 17px; }
+  .dialog-checkout .form-caption { margin-top: 11px; }
+  .request-actions .text-action { font-size: 13px; }
+  .dialog-order .order-summary strong { font-size: 14px; }
+}
+@media (max-width: 440px) {
+  .chat-wordmark { display: none; }
+  .dialog-peer { gap: 7px; padding-inline: 9px; }
+  .dialog-peer .chat-telegram { padding-inline: 7px; }
+}
+@media (max-width: 369px) {
+  .dialog-peer > .avatar { display: none; }
+}
+@media (max-width: 388px) {
+  .payment-choice .manager-symbol, .payment-choice .wallet-symbol { width: 31px; height: 31px; }
+  .dialog-order .order-summary .wait-label { font-size: 13px; }
+  .method-copy small { font-size: 11px; }
+}

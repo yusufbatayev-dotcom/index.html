@@ -1,0 +1,355 @@
+/* Game currency calculator. The home bar, in-game form and listing editor share the same input controls. */
+.fx-panel {
+  --fx-height: 60px;
+  --fx-gap: 16px;
+  --fx-border: #3a374e;
+  --fx-field: #13131f;
+  --swap-size: 38px;
+  --pair-gap: 18px;
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  background: radial-gradient(ellipse 36% 250% at -2% 105%, #51288777, transparent 78%),linear-gradient(108deg,#292040 0%,#211d34 29%,#1b1b2b 76%,#211e37 100%);
+  border-radius: 20px;
+  border: 1px solid #403454;
+  box-shadow: inset 0 1px 0 #ffffff04;
+}
+.fx-panel::before { content: ""; position: absolute; pointer-events: none; z-index: -1; inset: 0; border-radius: inherit; background-image: radial-gradient(#c297fd35 1px, transparent 1px); background-size: 13px 13px; mask-image: linear-gradient(100deg, #000, transparent 16%); }
+.fx-panel::after { content: ""; position: absolute; pointer-events: none; z-index: -1; inset: 0; border-radius: inherit; background: repeating-radial-gradient(ellipse 215px 200px at 4% -27%, transparent 0 27px, #9561fc11 27.5px 28px, transparent 28.5px 43px); mask-image: linear-gradient(to right, #000, transparent 39%); }
+.fx-panel:has(.popover) { z-index: 22; }
+.fx-home { padding: 21px 24px 21px 20px; gap: var(--fx-gap); margin: 22px 0 0; min-height: 117px; grid-template-areas: "head picker pair open"; grid-template-columns: max-content minmax(185px, 1fr) minmax(365px, 2.25fr) auto; }
+.fx-head { display: flex; align-items: center; gap: 16px; min-width: 0; grid-area: head; }
+.fx-heading { min-width: 0; display: grid; gap: 6px; }
+.fx-home .fx-heading { min-width: max-content; }
+.fx-title { min-width: max-content; }
+.fx-title { display: flex; align-items: center; gap: 6px; }
+.fx-title h2 { font-size: 20px; font-weight: 690; letter-spacing: -.029em; line-height: 1.2; white-space: nowrap; }
+.fx-unit-price { color: #b8afcf; font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: -.011em; font-variant-numeric: tabular-nums; }
+.fx-info { position: relative; display: inline-flex; align-items: center; }
+.fx-info > button { display: grid; place-items: center; width: 22px; height: 24px; color: #9d91b8; }
+.fx-info > button:hover, .fx-info > button[aria-expanded=true] { color: white; }
+.fx-explanation.popover { z-index: 10; top: calc(100% + 8px); left: -21px; width: 308px; padding: 16px; border: 1px solid #464059; border-radius: 15px; }
+.fx-explanation strong { font-size: 15px; line-height: 1.3; font-weight: 650; }
+.fx-explanation p { margin-top: 8px; font-size: 13.5px; color: var(--soft); line-height: 1.5; }
+.fx-message { grid-column: 1 / -1; color: #ffcd8b; margin: 0; text-align: center; font-size: 13px; }
+
+/* Floating token artwork */
+.coin-art { position: relative; flex: none; isolation: isolate; width: 88px; height: 72px; pointer-events: none; }
+.coin-art::before { content: ""; position: absolute; width: 115%; height: 125%; inset: -14% -10%; z-index: -1; background: radial-gradient(ellipse at center, #f2b65027,transparent 67%); }
+.coin-art::after { content: ""; position: absolute; inset: 75% 5% 0 9%; border-radius: 50%; background: #0c072989; filter: blur(5px); z-index: -1; }
+.coin-art img { position: absolute; max-width: none; filter: drop-shadow(0 5px 4px #19072552); }
+.coin-art .back-coins { height: 93%; width: auto; bottom: 2%; left: 1%; transform: rotate(-10deg); }
+.coin-art .main-coin { height: 76%; width: auto; max-width: 75%; object-fit: contain; right: -4%; bottom: -2%; transform: rotate(12deg); }
+.coin-art.art-gold .main-coin { height: 78%; right: 0; transform: perspective(120px) rotateY(-23deg) rotateZ(12deg); }
+.coin-art.art-vbucks .main-coin, .coin-art.art-gem .main-coin { transform: rotate(-10deg); }
+.coin-art i { position: absolute; z-index: 1; clip-path: polygon(50% 0,61% 36%,100% 50%,63% 61%,50% 100%,38% 64%,0 50%,39% 37%); }
+.coin-art i:nth-child(1) { width: 17%; aspect-ratio: 1; background: #ffe591; top: -3%; right: 4%; transform: rotate(10deg); }
+.coin-art i:nth-child(2) { width: 10%; aspect-ratio: 1; top: 9%; left: -5%; background: #ffe7a9; }
+.coin-art i:nth-child(3) { width: 8%; aspect-ratio: 1; bottom: 4%; left: 1%; background: #bd9fff; }
+
+/* Searchable game selector */
+.fx-selector { position: relative; min-width: 0; grid-area: picker; }
+.fx-trigger, .fx-value { display: flex; align-items: center; width: 100%; min-width: 0; background: var(--fx-field, #13141e); border: 1px solid var(--fx-border, #333546); height: var(--fx-height, 67px); border-radius: 14px; color: #f6f5fc; }
+.fx-trigger { gap: 12px; padding: 0 15px 0 12px; text-align: left; }
+.fx-trigger:hover, .fx-trigger[aria-expanded=true], .fx-value:hover { border-color: #635385; }
+.fx-trigger[aria-expanded=true] { background: #191828; }
+.fx-trigger .app-icon { width: 36px; height: 36px; border-radius: 10px; }
+.fx-trigger span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; line-height: 1.22; font-weight: 580; text-overflow: ellipsis; font-size: 15.5px; letter-spacing: -.019em; }
+.fx-trigger svg { color: #b4afc9; transition: transform .16s; margin-left: auto; }
+.fx-trigger[aria-expanded=true] svg { transform: rotate(180deg); }
+.fx-game-menu.popover { padding: 9px; z-index: 9; width: max(100%,314px); top: calc(100% + 8px); left: 0; min-height: 0; max-height: min(70dvh, 420px); display: flex; flex-direction: column; overflow: hidden; background: #1f1e2d; border-color: #403c51; }
+.fx-search { display: flex; align-items: center; padding: 0 12px; height: 41px; border-radius: 10px; background: #14141e; color: var(--muted); gap: 9px; flex: none; margin-bottom: 7px; }
+.fx-search input { flex: 1; height: 100%; color: var(--text); font-size: 14px; }
+.fx-search button { display: inline-flex; align-items: center; }
+.fx-options { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-color: #48465e transparent; scrollbar-width: thin; }
+.fx-options button { display: flex; align-items: center; text-align: left; width: 100%; gap: 10px; padding: 8px 9px; color: #e3e3f1; font-size: 14px; font-weight: 530; border-radius: 9px; line-height: 1.25; }
+.fx-options button[aria-selected=true] { color: #b9a1ff; }
+.fx-options button.fx-highlight { background: #302e44; }
+.fx-options .app-icon { width: 32px; height: 32px; }
+.fx-options small { font-size: 12px; margin-left: auto; color: #a5a6be; white-space: nowrap; }
+.fx-no-results { padding: 15px 12px; color: var(--muted); font-size: 13.5px; }
+
+/* Side-by-side amounts */
+.fx-pair { display: grid; position: relative; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--pair-gap,12px); min-width: 0; align-items: center; }
+.fx-panel .fx-pair { grid-area: pair; }
+.fx-pair.reverse .fx-roubles { order: -1; }
+.fx-value { flex-direction: column; justify-content: center; align-items: stretch; cursor: text; padding: 0 17px; transition: border-color .17s, box-shadow .17s; }
+.fx-value:focus-within { border-color: #a07aff; box-shadow: 0 0 0 3px #9b74ff17; }
+.fx-inner { container-name: value; container-type: inline-size; display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; min-height: 0; }
+.fx-value .fx-number { flex: 1; min-width: 0; width: 100%; line-height: 1.3; letter-spacing: -.032em; font-weight: 670; font-size: 22px; color: #fcfbff; font-variant-numeric: tabular-nums; caret-color: #b393ff; background-color: transparent; border: 0; outline: none; padding: 0; }
+.fx-value .fx-number::placeholder { font-weight: 580; color: #6a6983; }
+.fx-symbol { display: inline-flex; align-items: center; flex-shrink: 0; gap: 7px; white-space: nowrap; color: #d3d0e5; font-weight: 560; letter-spacing: -.016em; font-size: 15px; line-height: 1; }
+.fx-symbol img { width: 25px; height: 25px; object-fit: contain; }
+.fx-value .fx-value-label { min-width: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; font-weight: 510; font-size: 13px; line-height: 1.3; color: #a6a4bc; margin-bottom: 5px; }
+.fx-home .fx-value-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.fx-pair:not(.fx-sell-pair):not(.reverse) .fx-coins, .fx-pair:not(.fx-sell-pair).reverse .fx-roubles { padding-right: 24px; }
+.fx-pair:not(.fx-sell-pair):not(.reverse) .fx-roubles, .fx-pair:not(.fx-sell-pair).reverse .fx-coins { padding-left: 24px; }
+.fx-swap { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto; height: var(--swap-size); width: var(--swap-size); display: grid; place-items: center; border-radius: 50%; background: #47326f; color: #ccb9ff; border: 1px solid #685099; z-index: 1; box-shadow: 0 0 0 4px #201d30; }
+.fx-swap svg { transition: transform .28s ease; }
+.fx-swap:hover { color: #fff; background-color: #6541b5; border-color: var(--accent); }
+.fx-swap[aria-pressed=true] svg { transform: rotate(180deg); }
+.fx-home .fx-open.btn { grid-area: open; height: var(--fx-height); border-radius: 14px; padding: 0 22px; font-size: 15px; gap: 11px; line-height: 1.25; }
+.fx-long .fx-number { font-size: 18px; }
+.fx-long .fx-symbol span { display: none; }
+.fx-extra-long .fx-number { font-size: 16px; }
+
+/* In-game quick denominations */
+.fx-detail { --fx-height: 83px; --pair-gap: 26px; --swap-size: 43px; padding: 26px 28px; margin: 0 0 32px; column-gap: 32px; row-gap: 13px; grid-template-areas: "head pair" "head presets"; grid-template-columns: 1fr 1.85fr; min-height: 182px; }
+.fx-detail .fx-head { gap: 23px; }
+.fx-detail .coin-art { width: clamp(90px, 9vw, 122px); height: clamp(80px, 8vw, 106px); }
+.fx-detail .fx-heading { gap: 10px; }
+.fx-detail .fx-title h2 { font-size: 22px; }
+.fx-detail .fx-unit-price { color: #d5ceea; font-size: 16px; }
+.fx-detail .fx-value { padding-inline: 21px; }
+.fx-detail .fx-value .fx-number { font-size: 26px; }
+.fx-detail .fx-long .fx-number { font-size: 22px; }
+.fx-detail .fx-extra-long .fx-number { font-size: 18px; }
+.fx-detail .fx-symbol img { height: 30px; width: 30px; }
+.fx-detail .fx-symbol { font-size: 16px; }
+.fx-source { font-size: 12.5px; font-weight: 470; color: #afa2c5; line-height: 1.3; }
+.fx-presets { grid-area: presets; display: flex; gap: 9px; width: 100%; }
+.fx-presets button { flex: 1 1 0; min-width: 0; height: 36px; padding: 0 6px; border-radius: 10px; background-color: #29283b; border: 1px solid #3d3b51; color: #d8d8e9; font-size: 14px; font-weight: 580; white-space: nowrap; line-height: 1; font-variant-numeric: tabular-nums; }
+.fx-presets button:hover { background: #37344e; }
+.fx-presets button[aria-pressed=true] { color: #d3c2ff; background: #463477; border-color: #9667ff; }
+.listings-title { margin: 0 0 18px; }
+.market-blank { padding: 24px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); display: flex; gap: 15px; align-items: center; }
+.market-blank .market-blank-icon { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 16px; color: var(--accent); background: #9164ff1c; }
+.market-blank .btn { margin-left: auto; }
+.market-blank h3 { font-size: 17px; }
+.market-blank p { color: var(--muted); font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.item-rate { display: flex; align-items: center; gap: 13px; justify-content: space-between; margin: 16px 0; font-size: 14px; padding: 12px 14px; background: #9b7aff12; border-radius: 12px; font-weight: 510; color: #c4b0ff; }
+.item-rate strong { color: white; font-size: 16px; font-weight: 640; }
+
+/* Direct entry on the seller's form. Only the seller can set the final price. */
+.lot-pricing { --fx-height: 72px; --fx-field: #14141f; }
+.lot-pricing legend { margin-bottom: 8px; }
+.lot-pricing .fx-value { border-radius: 12px; padding: 0 13px; }
+.lot-pricing .fx-value-label { font-size: 12.5px; margin-bottom: 5px; }
+.lot-pricing .fx-number { font-size: 20px; }
+.lot-pricing .fx-symbol { font-size: 14px; gap: 5px; }
+.lot-pricing .fx-symbol img { width: 21px; height: 21px; }
+.lot-price-help { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 7px; min-height: 20px; color: #b19ae9; font-size: 12.5px; font-weight: 510; }
+.lot-price-help small { color: var(--muted); font-size: 12px; font-weight: 440; }
+.lot-price-help .text-action { font-weight: 600; font-size: 12.5px; padding: 2px; }
+
+@media (max-width:1240px) {
+  .fx-home { padding: 20px; --fx-gap: 14px; --fx-height: 56px; grid-template-columns: max-content minmax(174px,1fr) minmax(342px,2.14fr) auto; min-height: 108px; }
+  .fx-home .fx-open.btn { padding-inline: 18px; font-size: 14px; }
+  .fx-head { gap: 14px; }
+  .coin-art { width: 77px; height: 66px; }
+  .fx-title h2 { font-size: 19px; }
+  .fx-value { padding-inline: 14px; }
+  .fx-home .fx-number { font-size: 20px; }
+  .fx-home .fx-symbol { font-size: 14px; gap: 6px; }
+  .fx-home .fx-symbol img { width: 22px; height: 22px; }
+  .fx-trigger { padding-inline: 11px; gap: 10px; }
+  .fx-trigger span { font-size: 15px; }
+  .fx-trigger .app-icon { width: 33px; height: 33px; border-radius: 9px; }
+  .fx-home .fx-long .fx-number { font-size: 17px; }
+  .fx-detail { column-gap: 22px; padding-inline: 23px; grid-template-columns: minmax(325px,1fr) minmax(0, 1.85fr); }
+  .fx-detail .fx-head { gap: 18px; }
+  .fx-detail .fx-title h2 { font-size: 20px; }
+}
+@media (max-width:1119px) {
+  .fx-home { --fx-gap: 12px; --fx-height: 54px; padding: 17px 18px; grid-template-columns: max-content minmax(160px,1fr) minmax(313px,2.09fr) auto; min-height: 100px; }
+  .fx-home .coin-art { width: 65px; height: 58px; }
+  .fx-title h2 { font-size: 18px; }
+  .fx-unit-price { font-size: 13.5px; }
+  .fx-home .fx-open.btn { padding-inline: 15px; gap: 7px; }
+  .fx-home .fx-symbol img { width: 21px; height: 21px; }
+  .fx-home .fx-symbol { font-size: 13px; }
+  .fx-home .fx-trigger .app-icon { width: 31px; height: 31px; }
+  .fx-home .fx-number { font-size: 19px; }
+  .fx-detail .fx-value .fx-number { font-size: 22px; }
+  .fx-detail .fx-symbol { font-size: 14px; }
+  .fx-detail .fx-symbol img { width: 23px; height: 23px; }
+  .fx-home .fx-extra-long .fx-number, .fx-detail .fx-extra-long .fx-number { font-size: 15px; }
+}
+@media (min-width:901px) and (max-width:1010px) {
+  .fx-home { grid-template-columns: max-content minmax(148px,1fr) minmax(306px,2.1fr) 54px; }
+  .fx-home .coin-art { width: 48px; height: 45px; }
+  .fx-home .fx-head { gap: 9px; }
+  .fx-home .fx-title h2 { font-size: 16px; }
+  .fx-home .fx-open.btn { font-size: 0; gap: 0; padding: 0; }
+}
+@media (max-width:1000px) {
+  .fx-detail { padding-inline: 20px; grid-template-columns: max-content minmax(0, 1fr); --fx-height: 76px; }
+  .fx-detail .fx-head { gap: 12px; }
+  .fx-detail .fx-title h2 { font-size: 18px; }
+  .fx-detail .coin-art { width: 64px; height: 57px; }
+  .fx-detail .fx-value { padding-inline: 14px; }
+  .fx-detail .fx-unit-price { font-size: 14px; }
+  .fx-detail .fx-presets button { font-size: 13px; }
+}
+@media (max-width:900px) {
+  .fx-home, .fx-detail { --fx-height: 56px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; grid-template-areas: "head head head" "picker pair open"; padding: 18px; column-gap: 13px; row-gap: 14px; min-height: auto; }
+  .fx-home { grid-template-columns: minmax(153px,1fr) minmax(296px,2.1fr) auto; }
+  .fx-head, .fx-detail .fx-head { position: relative; padding-bottom: 0; gap: 12px; }
+  .fx-heading { gap: 4px; }
+  .fx-home .coin-art, .fx-detail .coin-art { width: 55px; height: 48px; top: auto; }
+  .fx-title h2, .fx-detail .fx-title h2 { font-size: 19px; }
+  .fx-home .fx-open.btn { font-size: 14px; padding-inline: 14px; }
+  .fx-home .fx-trigger span { font-size: 14px; }
+  .fx-detail { --fx-height: 77px; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head cite" "pair pair" "presets presets"; padding: 21px; }
+  .fx-detail .fx-heading { gap: 4px; }
+  .fx-detail .fx-source { font-size: 12px; }
+  .fx-detail .fx-head { grid-column: 1 / -1; }
+  .fx-detail .fx-symbol img { height: 25px; width: 25px; }
+  .fx-home .fx-value { padding-inline: 12px; }
+  .fx-home .fx-symbol { gap: 5px; }
+  .fx-home .fx-symbol img { width: 20px; height: 20px; }
+  .fx-home .fx-trigger { gap: 8px; }
+  .fx-home .fx-game-menu.popover { width: min(350px,83vw); }
+}
+@media (max-width:740px) {
+  .fx-panel { border-radius: 17px; --pair-gap: 14px; --swap-size: 34px; }
+  .fx-home { margin-top: 17px; --fx-height: 52px; padding: 16px; }
+  .fx-home .fx-open.btn { min-height: var(--fx-height); border-radius: 12px; }
+  .fx-home .fx-value, .fx-home .fx-trigger { border-radius: 12px; }
+  .fx-detail { margin-bottom: 24px; padding: 17px; }
+  .fx-detail .fx-value { border-radius: 12px; }
+  .fx-detail .fx-number { font-size: 22px; }
+  .fx-detail .fx-source { font-size: 12px; }
+  .fx-panel .fx-explanation.popover { left: auto; right: -15px; width: 265px; }
+  .fx-presets { gap: 7px; }
+  .fx-detail .fx-presets button { font-size: 12.5px; height: 36px; }
+  .listings-title { margin-bottom: 14px; }
+  .market-blank { padding: 20px; gap: 13px; }
+  .market-blank h3 { font-size: 16px; }
+  .market-blank p { font-size: 13px; }
+  .market-blank .btn { padding-inline: 13px; }
+}
+@media (max-width:685px) {
+  .fx-home { --fx-height: 53px; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head head" "picker open" "pair pair"; gap: 12px; }
+  .fx-home .fx-open.btn { height: 46px; min-height: 46px; padding-inline: 18px; }
+  .fx-home .fx-trigger { height: 46px; }
+  .fx-home .fx-value { padding-inline: 14px; }
+  .fx-home .fx-number { font-size: 21px; }
+  .fx-home .fx-symbol { font-size: 14px; }
+  .fx-home .fx-trigger span { font-size: 15px; }
+  .fx-home .fx-symbol img { width: 22px; height: 22px; }
+  .fx-heading { gap: 2px; }
+  .fx-home .fx-game-menu.popover { max-height: min(350px,47dvh); width: calc(100vw - 2 * var(--side) - 34px); }
+  .fx-home .fx-search input { font-size: 16px; }
+  .fx-title h2, .fx-detail .fx-title h2 { font-size: 18px; }
+  .fx-detail .fx-unit-price, .fx-unit-price { font-size: 13px; }
+  .fx-detail .fx-source { font-size: 11.5px; }
+  .fx-detail .fx-symbol { font-size: 13px; }
+  .market-blank { flex-wrap: wrap; }
+  .market-blank > div:nth-child(2) { flex: 1; }
+  .market-blank .btn { width: 100%; }
+}
+@media (max-width:530px) {
+  .fx-home, .fx-detail { padding: 15px; gap: 12px; }
+  .fx-detail { --fx-height: 75px; --swap-size: 32px; }
+  .fx-detail .fx-source { display: none; }
+  .fx-detail .fx-head { grid-column: 1 / -1; }
+  .fx-home .fx-value, .fx-detail .fx-value { padding-inline: 11px; }
+  .fx-detail .fx-value .fx-number, .fx-home .fx-number { font-size: 19px; }
+  .fx-panel .fx-pair:not(.reverse) .fx-coins, .fx-panel .fx-pair.reverse .fx-roubles { padding-right: 15px; }
+  .fx-panel .fx-pair:not(.reverse) .fx-roubles, .fx-panel .fx-pair.reverse .fx-coins { padding-left: 15px; }
+  .fx-panel .fx-symbol { font-size: 12px; gap: 4px; }
+  .fx-panel .fx-symbol img { width: 19px; height: 19px; }
+  .fx-panel .fx-value-label { font-size: 12px; }
+  .fx-panel .fx-head { gap: 11px; }
+  .fx-panel .coin-art { width: 49px; height: 44px; }
+  .fx-panel .fx-long .fx-number, .fx-panel .fx-extra-long .fx-number { font-size: 16px; }
+  .fx-panel .fx-extra-long .fx-symbol { display: none; }
+  .fx-panel .fx-game-menu.popover { width: calc(100vw - 2 * var(--side) - 32px); }
+  .fx-detail .fx-presets { gap: 6px; }
+  .fx-detail .fx-presets button { border-radius: 9px; height: 35px; font-size: 12px; }
+  .market-blank { padding: 16px; gap: 13px; }
+  .market-blank .market-blank-icon { height: 46px; width: 46px; border-radius: 12px; }
+  .market-blank .market-blank-icon svg { width: 22px; }
+  .market-blank h3 { font-size: 15px; }
+  .market-blank p { font-size: 12px; }
+  .item-rate { font-size: 13px; }
+  .lot-pricing .fx-value { padding-inline: 10px; }
+  .lot-pricing .fx-symbol { font-size: 12px; }
+  .lot-pricing .fx-symbol img { width: 18px; height: 18px; }
+  .lot-pricing .fx-value-label { font-size: 12px; }
+  .lot-pricing .fx-number { font-size: 18px; }
+  .lot-pricing .fx-long .fx-number { font-size: 16px; }
+}
+@media (max-width:380px) {
+  .fx-home, .fx-detail { padding: 13px; gap: 11px; }
+  .fx-home .fx-trigger span { font-size: 13px; }
+  .fx-panel .fx-open.btn { padding-inline: 11px; gap: 6px; font-size: 13px; }
+  .fx-panel .fx-trigger { height: 43px; gap: 7px; padding-inline: 9px; }
+  .fx-home .fx-open.btn { height: 43px; min-height: 43px; }
+  .fx-title h2, .fx-detail .fx-title h2 { font-size: 17px; }
+  .fx-panel .coin-art { width: 43px; height: 39px; }
+  .fx-panel .fx-swap { height: 30px; width: 30px; }
+  .fx-panel .fx-pair .fx-value, .lot-pricing .fx-value { padding-inline: 9px; }
+  .fx-panel .fx-pair .fx-value .fx-number { font-size: 16px; }
+  .fx-detail .fx-presets button { font-size: 11px; padding-inline: 2px; }
+  .fx-panel .fx-symbol { font-size: 11.5px; }
+  .lot-pricing .fx-number { font-size: 16px; }
+  .lot-price-help small { font-size: 11px; }
+}
+@media (max-width:350px) {
+  .fx-panel .fx-title h2 { font-size: 16px; }
+  .fx-panel .coin-art { width: 38px; height: 34px; }
+  .fx-panel .fx-symbol span, .lot-pricing .fx-symbol span { display: none; }
+  .fx-panel .fx-explanation.popover { width: 230px; right: -19px; }
+  .fx-panel .fx-game-menu.popover { width: calc(100vw - 2 * var(--side) - 27px); }
+  .fx-panel .fx-trigger .app-icon { width: 25px; height: 25px; }
+}
+
+@container value (max-width: 180px) {
+  .fx-wide-label .fx-symbol span, .fx-many-digits .fx-symbol span { display: none; }
+  .fx-panel .fx-extra-long .fx-symbol, .lot-pricing .fx-extra-long .fx-symbol { display: none; }
+}
+@container value (max-width: 145px) {
+  .fx-panel .fx-value .fx-number, .lot-pricing .fx-value .fx-number { font-size: 18px; }
+  .fx-panel .fx-symbol { font-size: 12px; gap: 4px; }
+  .fx-panel .fx-symbol img { height: 19px; width: 19px; }
+  .fx-panel .fx-long .fx-number, .lot-pricing .fx-long .fx-number { font-size: 16px; }
+  .fx-panel .fx-long .fx-symbol, .lot-pricing .fx-long .fx-symbol { display: none; }
+  .fx-panel .fx-extra-long .fx-number { font-size: 13.5px; }
+}
+@container value (max-width: 125px) {
+  .fx-panel .fx-symbol span, .lot-pricing .fx-symbol span { display: none; }
+  .fx-panel .fx-value .fx-number, .lot-pricing .fx-value .fx-number { font-size: 16px; }
+  .fx-panel .fx-long .fx-number, .lot-pricing .fx-long .fx-number { font-size: 14px; }
+}
+@container value (max-width: 100px) {
+  .fx-many-digits .fx-symbol { display: none; }
+  .fx-panel .fx-value.fx-long .fx-number { font-size: 13px; }
+}
+@media(min-width: 901px) and (max-width:1119px) {
+  .fx-home .fx-head { gap: 11px; }
+  .fx-home .fx-value { padding-inline: 12px; }
+  .fx-home .fx-pair:not(.reverse) .fx-coins, .fx-home .fx-pair.reverse .fx-roubles { padding-right: 19px; }
+  .fx-home .fx-pair:not(.reverse) .fx-roubles, .fx-home .fx-pair.reverse .fx-coins { padding-left: 19px; }
+}
+@media(max-width:900px) {
+  .fx-detail .fx-heading { grid-template-areas: "title" "price"; }
+  .fx-detail .fx-title { grid-area: title; }
+  .fx-detail .fx-unit-price { grid-area: price; }
+  .fx-detail .fx-source { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+}
+
+@media(min-width: 901px) and (max-width: 1119px) {
+  .fx-home .fx-trigger { gap: 8px; padding-inline: 9px; }
+  .fx-home .fx-trigger span { font-size: 13px; }
+  .fx-home .fx-trigger svg { width: 16px; }
+  .fx-home .fx-trigger .app-icon { width: 28px; height: 28px; border-radius: 8px; }
+}
+@media(min-width:686px) and (max-width:740px) {
+  .fx-home .fx-trigger { gap: 7px; padding-inline: 10px; }
+  .fx-home .fx-trigger span { font-size: 13.5px; }
+  .fx-home .fx-trigger svg { width: 15px; }
+  .fx-home .fx-trigger .app-icon { width: 27px; height: 27px; border-radius: 8px; }
+}
+
+@media(max-width: 740px) {
+  .fx-game-menu .fx-options button { min-height: 46px; padding-block: 7px; }
+  .fx-game-menu .fx-options small { font-size: 11.5px; }
+}
+@media(max-width: 390px) {
+  .fx-home .fx-trigger span { font-size: 13px; }
+  .fx-home .fx-trigger { gap: 8px; }
+}

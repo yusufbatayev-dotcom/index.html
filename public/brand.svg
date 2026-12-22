@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 46" fill="none">
+  <defs>
+    <linearGradient id="a" x1="6" y1="3" x2="39" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#BD96FF"/><stop offset=".47" stop-color="#9055FF"/><stop offset="1" stop-color="#6536FF"/></linearGradient>
+    <linearGradient id="b" x1="20" x2="38" y1="16" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#8550FF"/><stop offset="1" stop-color="#572BF3"/></linearGradient>
+    <linearGradient id="c" x1="5" x2="25" y1="12" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#9968FF"/><stop offset="1" stop-color="#7D46FF"/></linearGradient>
+  </defs>
+  <path d="M19.1 1.73a6.1 6.1 0 0 1 5.8 0l14.15 7.8a5.7 5.7 0 0 1 2.95 5v16.38a5.8 5.8 0 0 1-2.88 5L24.91 44a5.9 5.9 0 0 1-5.82 0L4.88 35.9A5.8 5.8 0 0 1 2 30.91V14.52a5.7 5.7 0 0 1 2.95-5z" fill="url(#a)"/>
+  <path d="M22 22.1 41.22 11.7q.78 1.29.78 2.82v16.39a5.8 5.8 0 0 1-2.88 5L24.91 44Q23.5 44.8 22 44.77z" fill="url(#b)"/>
+  <path d="M22 22.1 2.78 11.7Q2 12.99 2 14.52v16.39a5.8 5.8 0 0 0 2.88 5L19.09 44Q20.5 44.8 22 44.77z" fill="url(#c)"/>
+  <path d="M26.27 6.97 10.9 24.38a1.18 1.18 0 0 0 .87 1.97h8.39l-3.43 11.19c-.23.84.81 1.42 1.41.77L33.63 20.2c.66-.78.11-1.96-.88-1.96h-8.68l3.6-10.5c.27-.86-.78-1.42-1.4-.77Z" fill="#fff"/>
+</svg>
